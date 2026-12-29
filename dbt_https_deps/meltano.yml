@@ -30,6 +30,8 @@ plugins:
     variant: dbt-labs
     executable: dbt_invoker
     pip_url: dbt-core~=1.3.0 dbt-postgres~=1.3.0 git+https://github.com/meltano/dbt-ext.git@main
+    # dbt 1.3 does not run on Python 3.11, which Meltano Cloud uses for Meltano v4.5
+    python: python3.10
     settings:
     - name: skip_pre_invoke
       env: DBT_EXT_SKIP_PRE_INVOKE
